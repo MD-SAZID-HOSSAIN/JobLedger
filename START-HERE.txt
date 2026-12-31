@@ -1,0 +1,25 @@
+JOBLEDGER 1.0
+
+Install
+1. Unzip this file into a folder you will keep, for example Documents.
+2. In Chrome, open chrome://extensions
+3. Turn on Developer mode (top right).
+4. Press "Load unpacked" and choose the folder "job-tracker-extension".
+5. The setup page opens by itself. Follow its five steps.
+
+Don't move or delete the folder afterwards. Chrome loads the extension from it.
+
+Check it once with your real sheet
+- Press "Test connection" on the setup page.
+- Save one job with the title  =1+1  and look at the sheet.
+  It must show =1+1. If it shows 2, stop using it.
+- Delete that row.
+
+Every day
+- On a job page, click the icon or press Alt+Shift+J (Option+Shift+J on a Mac).
+- Check the title and company, then press Enter.
+- Do this just before you submit the application.
+- Change the status later, in the sheet.
+
+If something looks wrong
+- In the sheet, choose JobLedger > Stop all saving. The old key stops working at once.

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "JobLedger",
+  "version": "1.0.0",
+  "description": "Saves the jobs you apply to in your own Google Sheet, with one click.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://script.google.com/macros/*", "https://script.googleusercontent.com/macros/*"],
+  "incognito": "not_allowed",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Save this job",
+    "default_icon": { "16": "icons/on16.png", "32": "icons/on32.png", "48": "icons/on48.png" }
+  },
+  "icons": { "48": "icons/on48.png", "128": "icons/on128.png" },
+  "options_ui": { "page": "settings.html", "open_in_tab": true },
+  "background": { "service_worker": "startup.js", "type": "module" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+J" } } },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://script.google.com/macros/ https://script.googleusercontent.com/macros/; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

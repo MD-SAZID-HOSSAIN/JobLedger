@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JobLedger</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header>
+    <h1 id="heading">JobLedger</h1>
+    <button type="button" id="openSheet" class="quiet" hidden>Open my sheet</button>
+    <button type="button" id="pause" class="quiet" hidden>Pause</button>
+  </header>
+
+  <main>
+    <section id="setup" hidden>
+      <p>Connect your Google Sheet first. You only do this once.</p>
+      <button type="button" id="goSettings" class="main">Finish setup</button>
+    </section>
+
+    <section id="paused" hidden>
+      <p>JobLedger is paused. It reads nothing and saves nothing.</p>
+      <button type="button" id="resume" class="main">Resume</button>
+    </section>
+
+    <section id="done" hidden>
+      <p class="saved" role="status"><strong>Saved</strong> <span id="doneText"></span></p>
+      <p id="doneNote" hidden></p>
+      <button type="button" id="doneSheet" class="main">Open my sheet</button>
+    </section>
+
+    <form id="form" novalidate hidden>
+      <div id="other" class="note" hidden>
+        <p>Not saved yet: <span id="otherName"></span></p>
+        <button type="button" id="otherOpen" class="quiet">Open it</button>
+        <button type="button" id="otherDrop" class="quiet">Discard it</button>
+      </div>
+
+      <div class="fields">
+        <label for="title">Job title</label>
+        <input id="title" maxlength="200" autocomplete="off">
+        <p id="hint" class="hint" hidden><span id="hintText"></span> <button type="button" id="useHint" class="quiet">Use this</button></p>
+        <label for="company">Company</label>
+        <input id="company" maxlength="150" autocomplete="off">
+        <label for="status">Status</label>
+        <div class="pair">
+          <select id="status"></select>
+          <label for="date">Date</label>
+          <input id="date" type="date" min="2000-01-01" max="2099-12-31">
+        </div>
+        <label for="link">Link</label>
+        <input id="link" autocomplete="off" spellcheck="false">
+      </div>
+
+      <details id="more">
+        <summary>Location, salary, notes</summary>
+        <div class="fields">
+          <label for="location">Location</label>
+          <input id="location" maxlength="120" autocomplete="off">
+          <label for="salary">Salary</label>
+          <input id="salary" maxlength="80" autocomplete="off">
+          <label for="notes">Notes</label>
+          <textarea id="notes" maxlength="1000" rows="2"></textarea>
+        </div>
+      </details>
+
+      <div class="foot">
+        <p id="message" class="message" role="alert" hidden></p>
+        <button type="button" id="openSettings" class="quiet" hidden>Open settings</button>
+        <button id="save" class="main">Save</button>
+        <div id="again" hidden>
+          <button type="button" id="saveAgain" class="main">Save it again</button>
+          <button type="button" id="cancelAgain" class="quiet">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

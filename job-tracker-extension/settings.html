@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JobLedger settings</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body class="settings">
+  <main>
+    <h1>Connect your Google Sheet</h1>
+    <p id="state" class="state" role="status"></p>
+    <p>Do these five steps once. Google's wording may differ slightly from what you read here.</p>
+
+    <ol class="steps">
+      <li>
+        <h2>Make a sheet</h2>
+        <p><button type="button" id="newSheet">Open a new sheet</button></p>
+        <p>Give it a name, such as Job applications. Copy its link from the address bar and paste it here.</p>
+        <label for="sheet">Sheet link</label>
+        <input id="sheet" autocomplete="off" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/…">
+        <p id="sheetNote" class="message" hidden></p>
+      </li>
+
+      <li>
+        <h2>Add the script</h2>
+        <p><button type="button" id="copyScript">Copy script</button> <span id="copyScriptNote" role="status"></span></p>
+        <ul>
+          <li>In the sheet, open <b>Extensions</b>, then <b>Apps Script</b>.</li>
+          <li>Delete everything in the editor and paste the script.</li>
+          <li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (<kbd>⌘</kbd> + <kbd>S</kbd> on a Mac).</li>
+          <li>Go back to the sheet's tab and reload it. A <b>JobLedger</b> menu appears after a few seconds.</li>
+        </ul>
+      </li>
+
+      <li>
+        <h2>Set up the sheet and give it the key</h2>
+        <p><button type="button" id="copyKey">Copy key</button> <span id="copyKeyNote" role="status"></span></p>
+        <ul>
+          <li>In the sheet, choose <b>JobLedger</b>, then <b>Set up this sheet</b>.</li>
+          <li>Google asks for permission. If it says it hasn't verified the app, that is because the script is your own. Choose <b>Advanced</b>, then <b>Go to</b> your project.</li>
+          <li class="warn">It should ask only for spreadsheets <b>where this application has been installed</b>. If it asks for all your spreadsheets, Gmail or Drive, stop and don't allow it.</li>
+          <li>If nothing happens after you allow it, choose <b>Set up this sheet</b> again.</li>
+          <li>Paste the key when the sheet asks for it.</li>
+        </ul>
+      </li>
+
+      <li>
+        <h2>Deploy the script</h2>
+        <ul>
+          <li>In the Apps Script tab, press <b>Deploy</b>, then <b>New deployment</b>.</li>
+          <li>Press the gear, then <b>Web app</b>.</li>
+          <li>Set <b>Execute as</b> to <b>Me</b>.</li>
+          <li>Set <b>Who has access</b> to <b>Anyone</b>. The key is what keeps strangers out.</li>
+          <li>Press <b>Deploy</b>, copy the <b>Web app URL</b> and paste it here.</li>
+        </ul>
+        <label for="endpoint">Web app URL</label>
+        <input id="endpoint" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+        <p id="endpointNote" class="message" hidden></p>
+      </li>
+
+      <li>
+        <h2>Test it</h2>
+        <p>This checks everything and adds nothing to your sheet.</p>
+        <p><button type="button" id="test" class="main">Test connection</button></p>
+        <p id="testNote" class="message" role="alert" hidden></p>
+      </li>
+    </ol>
+
+    <h2>Everyday use</h2>
+    <p>On a job page, click the JobLedger icon or press <kbd id="keys">Alt + Shift + J</kbd>. Check the details and press <kbd>Enter</kbd>. To keep the icon in view, press the puzzle piece in Chrome's toolbar and pin JobLedger.</p>
+
+    <h2>Keep it safe</h2>
+    <ul>
+      <li>Turn on 2-Step Verification for your Google account.</li>
+      <li>Treat the key like a password. If your PC keeps a clipboard history, clear it after setup.</li>
+      <li>Don't share the sheet. Send a PDF copy instead, and don't open a CSV export of it in Excel.</li>
+      <li>If something looks wrong, choose <b>JobLedger</b>, then <b>Stop all saving</b> in the sheet. It works at once, even from another PC.</li>
+    </ul>
+    <p><button type="button" id="newKey">Make a new key</button> <span id="newKeyNote" role="status"></span></p>
+  </main>
+</body>
+</html>
